@@ -617,7 +617,7 @@ section{position:relative;padding:64px 0}
           <span class="addr-acts">
             <button class="btn btn-primary btn-mini" data-key="address">一键导航</button>
           </span>
-          <span class="walk-txt" id="walkTxt">到达自驾停车地址后步行导航至此处（步行约 5 分钟）</span>
+          <span class="walk-txt"><span id="walkTxt1">到达自驾停车地址后步行导航至此处</span><br /><span id="walkTxt2">（步行约 5 分钟）</span></span>
         </div>
       </div>
 
@@ -683,7 +683,8 @@ var CFG = {
   address: "格色风专业烫染设计(西红塘店)",   // 打车地址 / 步行终点（复制、步行导航用）
   park1: "西洪塘美食街公寓",                 // 自驾停车点（主选，导航用）
   park2: "西洪塘小学（西门）",               // 自驾停车点（备选，导航用）
-  walk: "到达自驾停车地址后步行导航至此处（步行约 5 分钟）", // 步行提示文字
+  walk1: "到达自驾停车地址后步行导航至此处",      // 步行提示第一行
+  walk2: "（步行约 5 分钟）",                    // 步行提示第二行
   scrollSpeed: 30           // 自动滚动速度，px/秒；想慢一点改 22，快一点改 42
 };
 
@@ -693,7 +694,7 @@ var CFG = {
   document.querySelectorAll("[data-bride]").forEach(function(el){ el.textContent = CFG.bride; });
   document.querySelectorAll("[data-date]").forEach(function(el){ el.textContent = CFG.date; });
   document.querySelectorAll("[data-time]").forEach(function(el){ el.textContent = CFG.time; });
-  [["parkText1",CFG.park1],["parkText2",CFG.park2],["sheetAddr",CFG.park1],["addrText",CFG.address],["walkTxt",CFG.walk]].forEach(function(pair){
+  [["parkText1",CFG.park1],["parkText2",CFG.park2],["sheetAddr",CFG.park1],["addrText",CFG.address],["walkTxt1",CFG.walk1],["walkTxt2",CFG.walk2]].forEach(function(pair){
     var el = document.getElementById(pair[0]); if (el) el.textContent = pair[1];
   });
   document.querySelectorAll("[data-key]").forEach(function(btn){
